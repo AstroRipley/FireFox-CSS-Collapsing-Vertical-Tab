@@ -1,4 +1,4 @@
-c
+
 :root {
   --sidebar-expanded: 49px;
   --sidebar-expanded-expanded: 103px;
@@ -42,8 +42,7 @@ c
     }
 
     /* Sidebar expansion values under normal conditions */
-    #sidebar-container:not([tab-switched]):not([tab-reset]):hover,
-    #sidebar-container:not([tab-switched]):not([tab-reset]):focus-within {
+    #sidebar-container:not([tab-switched]):not([tab-reset]):hover {
 	width: var(--sidebar-expanded) !important;
 	min-width: var(--sidebar-expanded) !important;
 	max-width: var(--sidebar-expanded) !important;
@@ -85,8 +84,7 @@ c
     }
 
     /* If mouse starts hovering over sidebar just after tab switching, sidebar stays even when set to tab-reset */
-    #sidebar-container[tab-reset]:hover,
-    #sidebar-container[tab-reset]:focus-within {
+    #sidebar-container[tab-reset]:hover {
 	position: relative !important;
 
 	width: var(--sidebar-expanded) !important;
