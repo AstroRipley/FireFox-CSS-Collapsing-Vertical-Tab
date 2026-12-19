@@ -7,11 +7,13 @@
 
 (() => {
     function setup() {
-	//establishes constant sidebar as the sidebar-container
-	const sidebar = document.getElementById("sidebar-container");
+	
+	// Establishes sidebar and expanded button
+        const sidebar = document.getElementById("sidebar-container");
+        const expandedButton = document.querySelector("#sidebar-button");
 
 	//Stops if sidebar or firefox isn't running
-	if (!sidebar || !window.gBrowser) {
+	if (!sidebar || !expandedButton || !window.gBrowser) {
 	    return;
 	}
 
@@ -61,7 +63,9 @@
 	    clearTimeout(resetTimer);
 	    
 	    // Skip tab switching if the mouse is already over the sidebar.
-	    if (sidebar.matches(":hover") || document.querySelector("#sidebar-button[expanded]")) {
+	    if (sidebar.matches(":hover") ||
+		expandedButton.hasAttribute("expanded") ||
+		sidebar.hasAttribute("button-closing")) {
 		return;
 	    }
 	    
@@ -74,7 +78,7 @@
 		sidebar.removeAttribute("tab-switched");
 		sidebar.setAttribute("tab-reset", "");
 
-		//after 0.35s clear tab-reset from sidebar
+		//after 0.15s clear tab-reset from sidebar
 		resetTimer = setTimeout(() => {
 		    sidebar.removeAttribute("tab-reset");
 		}, 150);

@@ -1,7 +1,6 @@
 
 :root {
   --sidebar-expanded: 49px;
-  --sidebar-expanded-expanded: 103px;
   --sidebar-hidden: 5px;
 
   --open-delay: 0.12s;
@@ -13,7 +12,8 @@
 @media (display-mode: fullscreen) {
     
     /* Set sidebar-container layout values for normal closed sidebar */
-    #sidebar-container {
+    :root:not(:has(#sidebar-button[expanded]))
+    #sidebar-container:not([tab-switched]):not([tab-reset]):not([button-closing]) {
 	width: var(--sidebar-hidden) !important;
 	min-width: var(--sidebar-hidden) !important;
 	max-width: var(--sidebar-hidden) !important;
@@ -21,7 +21,7 @@
 	overflow: visible !important; /*allows expanding beyond sidebar's boundary */
 	
 	/* waits 0.3s before closing in 0.25s */
-	transition: 
+	transition:
 	    width var(--transition) ease var(--close-delay),
 	    min-width var(--transition) ease var(--close-delay),
 	    max-width var(--transition) ease var(--close-delay) !important;
@@ -42,17 +42,16 @@
     }
 
     /* Sidebar expansion values under normal conditions */
+    :root:not(:has(#sidebar-button[expanded]))
     #sidebar-container:not([tab-switched]):not([tab-reset]):hover {
 	width: var(--sidebar-expanded) !important;
 	min-width: var(--sidebar-expanded) !important;
 	max-width: var(--sidebar-expanded) !important;
 
-	/* waits 0.12s before opening in 0.25s */
 	transition:
-	    width var(--transition) ease var(--open-delay),
+            width var(--transition) ease var(--open-delay),
             min-width var(--transition) ease var(--open-delay),
-    	    max-width var(--transition) ease var(--open-delay) !important;
-	
+            max-width var(--transition) ease var(--open-delay) !important;
     }
 
     /* Tab switching overlay, activates when JS is run (Tab is switched) */
@@ -64,7 +63,7 @@
 	bottom: 0 !important;
 	left: 0 !important;
 
-	width: var(--sidebar-expanded) !important;
+	width: var(--sidebar-expanded)  !important;
 	min-width: var(--sidebar-expanded) !important;
 	max-width: var(--sidebar-expanded) !important;
 
@@ -95,23 +94,15 @@
     }
 
     /* First stage: shrink from 103px to 49px */
-    #sidebar-container[button-closing]:not([tab-switched]):not([tab-reset]),
-    #sidebar-container[button-closing]:not([tab-switched]):not([tab-reset]):hover {
+    #sidebar-container[button-closing]:not([tab-switched]):not([tab-reset]) {
         width: var(--sidebar-expanded) !important;
-        min-width: var(--sidebar-expanded) !important;
-        max-width: var(--sidebar-expanded) !important;
+	min-width: var(--sidebar-expanded) !important;
+	max-width: var(--sidebar-expanded) !important;
 
         transition:
             width var(--transition) ease 0s,
-            min-width var(--transition) ease 0s,
-            max-width var(--transition) ease 0s !important;
+	    min-width var(--transition) ease 0s,
+	    max-width var(--transition) ease 0s !important;
     }
-    /* Keep sidebar permanently expanded when expanded button is engaged */
-    :root:has(#sidebar-button[expanded]) #sidebar-container {
-        width: var(--sidebar-expanded-expanded) !important;
-        min-width: var(--sidebar-expanded-expanded) !important;
-        max-width: var(--sidebar-expanded-expanded) !important;
-
-        transition: none !important;
-    }
+    
 }
