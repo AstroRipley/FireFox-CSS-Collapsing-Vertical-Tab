@@ -17,6 +17,42 @@
 
 	let collapseTimer;
 	let resetTimer;
+	let buttonCloseTimer;
+
+        // Watches for changes to the expanded button
+        const buttonObserver = new MutationObserver(() => {
+
+            // If button is engaged
+            if (expandedButton.hasAttribute("expanded")) {
+
+                clearTimeout(collapseTimer);
+                clearTimeout(resetTimer);
+                clearTimeout(buttonCloseTimer);
+
+                sidebar.removeAttribute("tab-switched");
+                sidebar.removeAttribute("tab-reset");
+                sidebar.removeAttribute("button-closing");
+
+            } else {
+
+                // Begin first stage of closing
+                clearTimeout(buttonCloseTimer);
+
+                sidebar.removeAttribute("tab-switched");
+                sidebar.removeAttribute("tab-reset");
+                sidebar.setAttribute("button-closing", "");
+
+                // After 0.25s, allow normal closing behavior
+                buttonCloseTimer = setTimeout(() => {
+                    sidebar.removeAttribute("button-closing");
+                }, 250);
+            }
+        });
+
+        buttonObserver.observe(expandedButton, {
+            attributes: true,
+            attributeFilter: ["expanded"]
+        });
 
 	gBrowser.tabContainer.addEventListener("TabSelect", () => {
 

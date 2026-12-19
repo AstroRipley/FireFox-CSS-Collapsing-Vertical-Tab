@@ -94,6 +94,18 @@
 	transition: none !important;
     }
 
+    /* First stage: shrink from 103px to 49px */
+    #sidebar-container[button-closing]:not([tab-switched]):not([tab-reset]),
+    #sidebar-container[button-closing]:not([tab-switched]):not([tab-reset]):hover {
+        width: var(--sidebar-expanded) !important;
+        min-width: var(--sidebar-expanded) !important;
+        max-width: var(--sidebar-expanded) !important;
+
+        transition:
+            width var(--transition) ease 0s,
+            min-width var(--transition) ease 0s,
+            max-width var(--transition) ease 0s !important;
+    }
     /* Keep sidebar permanently expanded when expanded button is engaged */
     :root:has(#sidebar-button[expanded]) #sidebar-container {
         width: var(--sidebar-expanded-expanded) !important;
