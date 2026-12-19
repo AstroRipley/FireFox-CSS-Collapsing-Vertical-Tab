@@ -1,4 +1,4 @@
-
+c
 :root {
   --sidebar-expanded: 49px;
   --sidebar-expanded-expanded: 103px;
@@ -56,21 +56,6 @@
 	
     }
 
-    /* Sidebar expansion values when expanded sidebar button engaged */
-    :root:has(#sidebar-button[expanded])
-	     #sidebar-container:not([tab-switched]):not([tab-reset]):hover,
-    :root:has(#sidebar-button[expanded])
-	     #sidebar-container:not([tab-switched]):not([tab-reset]):focus-within {
-	width: var(--sidebar-expanded-expanded) !important;
-	min-width: var(--sidebar-expanded-expanded) !important;
-	max-width: var(--sidebar-expanded-expanded) !important;
-
-	transition:
-	    width var(--transition) ease var(--open-delay),
-            min-width var(--transition) ease var(--open-delay),
-	    max-width var(--transition) ease var(--open-delay) !important;
-    }
-
     /* Tab switching overlay, activates when JS is run (Tab is switched) */
     #sidebar-container[tab-switched] {
 
@@ -109,5 +94,14 @@
 	max-width: var(--sidebar-expanded) !important;
 
 	transition: none !important;
+    }
+
+    /* Keep sidebar permanently expanded when expanded button is engaged */
+    :root:has(#sidebar-button[expanded]) #sidebar-container {
+        width: var(--sidebar-expanded-expanded) !important;
+        min-width: var(--sidebar-expanded-expanded) !important;
+        max-width: var(--sidebar-expanded-expanded) !important;
+
+        transition: none !important;
     }
 }

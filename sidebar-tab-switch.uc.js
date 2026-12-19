@@ -25,7 +25,7 @@
 	    clearTimeout(resetTimer);
 	    
 	    // Skip tab switching if the mouse is already over the sidebar.
-	    if (sidebar.matches(":hover")) {
+	    if (sidebar.matches(":hover") || document.querySelector("#sidebar-button[expanded]")) {
 		return;
 	    }
 	    
